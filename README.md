@@ -193,3 +193,97 @@ Palechor, F. M., & de la Hoz Manotas, A. (2019). Dataset for estimation of obesi
 ---
 
 **Project status:** Milestone 1 — Research Design and Feasibility.
+---
+
+## KA2: Final Research Investigation — December 2026
+
+This phase extends the original research protocol and Milestone 2 findings by addressing instructor feedback concerning grouped validation, performance uncertainty, and the limitations of synthetically generated observations.
+
+### Additional Research Objectives
+
+- Evaluate Random Forest performance under stratified and grouped cross-validation.
+- Quantify performance variability across validation folds.
+- Investigate potential dependence on synthetic-data characteristics.
+- Distinguish dataset-specific predictive performance from real-world generalizability.
+
+### Final Validation Methodology
+
+The original dataset contains 2,111 observations. After removing 24 exact duplicates, 2,087 observations remained.
+
+The additional validation experiments use the original training partition of 1,669 observations, excluding Height, Weight, and derived BMI.
+
+Random Forest parameters:
+
+- Number of trees: 200
+- Maximum depth: 10
+- Minimum samples per leaf: 2
+- Random seed: 42
+
+Preprocessing is performed within training folds using scikit-learn pipelines.
+
+Grouped validation uses exact categorical matches and numerical similarity tolerances of one year for age and 0.1 units for the remaining numerical lifestyle variables. Connected components define groups without using outcome labels.
+
+These exploratory tolerances are methodological choices rather than validated clinical thresholds.
+
+### Additional Research Findings
+
+| Validation strategy | Mean macro-F1 | Fold standard deviation |
+|---|---:|---:|
+| Stratified five-fold CV | 0.8031 | 0.0202 |
+| Grouped five-fold CV | 0.7943 | 0.0125 |
+
+Grouped validation produced a modest reduction in mean macro-F1. This suggests relative robustness to the specified grouping strategy but does not establish independence from all synthetic-data relationships.
+
+An exploratory integer-response proxy analysis identified 388 observations. Grouped out-of-fold macro-F1 was 0.3305 within this subset.
+
+The proxy does not establish authentic survey provenance. Differences in class distribution and sample composition limit interpretation.
+
+### KA2 Repository Files
+
+| File | Description |
+|---|---|
+| ka2_validation.py | Executable validation analysis |
+| validation_folds.csv | Fold-level performance and overlap diagnostics |
+| validation_class_metrics.csv | Class-specific evaluation metrics |
+| grouped_oof.csv | Grouped out-of-fold predictions |
+| stratified_oof.csv | Stratified out-of-fold predictions |
+
+### Reproduction Instructions
+
+1. Clone or download this repository.
+2. Obtain the original obesity dataset from the UCI Machine Learning Repository:
+
+   https://archive.ics.uci.edu/dataset/544/estimation+of+obesity+levels+based+on+eating+habits+and+physical+condition
+
+3. Extract the file named `ObesityDataSet_raw_and_data_sinthetic.csv`.
+4. Place the CSV file in the repository directory.
+5. Install the required Python dependencies:
+
+       pip install -r requirements.txt
+       pip install scipy
+
+6. Run the final validation script:
+
+       python ka2_validation.py
+
+7. Inspect the generated CSV files to reproduce the validation summaries.
+
+The random seed is fixed at 42. Software-version differences may produce minor numerical variation.
+
+### Scientific Limitations
+
+Approximately 77% of the source dataset consists of synthetically generated observations. Reliable record-level provenance is unavailable.
+
+Grouped validation reduces overlap under the specified similarity definition but cannot eliminate all possible synthetic-data dependence.
+
+The integer-response proxy analysis provides exploratory sensitivity evidence rather than independently verified real-world validation.
+
+The findings do not establish causal relationships, clinical screening validity, or readiness for healthcare deployment. External validation using independently collected, non-synthetic observations remains necessary.
+
+### Scholarly Contribution
+
+This investigation demonstrates the importance of distinguishing BMI-associated label reconstruction from lifestyle-based classification and evaluating predictive performance in light of data provenance, validation dependence, and uncertainty.
+
+The research prioritizes methodological transparency and defensible scientific interpretation over predictive accuracy alone.
+
+**Current project status:** KA2 final validation analysis completed; manuscript and research showcase preparation in progress.
