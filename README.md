@@ -389,3 +389,30 @@ The present study does not establish causal relationships, external clinical val
 Its contribution is a reproducible, leakage-aware and provenance-sensitive evaluation of lifestyle-based obesity classification.
 
 **Updated project status:** Extended robustness, uncertainty, and model interpretation analyses completed. Final manuscript and Research Showcase preparation in progress.
+---
+
+## KA2 Software Environment
+
+The following software environment was used for the final analytical experiments:
+
+| Software | Version |
+|---|---|
+| Python | 3.13.5 |
+| NumPy | 2.3.5 |
+| pandas | 2.2.3 |
+| SciPy | 1.17.0 |
+| scikit-learn | 1.8.0 |
+| joblib | 1.5.3 |
+| threadpoolctl | 3.6.0 |
+
+To install the pinned KA2 analytical dependencies:
+
+```bash
+python -m pip install -r requirements-ka2.txt
+```
+
+The original requirements.txt is retained for historical documentation.
+
+Local reproduction of the primary validation analysis regenerated all four associated CSV output files exactly. A complete fresh-environment installation has not been independently tested.
+
+The documented software environment and fixed random seeds support transparent and reproducible research.
