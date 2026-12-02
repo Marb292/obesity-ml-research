@@ -287,3 +287,105 @@ This investigation demonstrates the importance of distinguishing BMI-associated 
 The research prioritizes methodological transparency and defensible scientific interpretation over predictive accuracy alone.
 
 **Current project status:** KA2 final validation analysis completed; manuscript and research showcase preparation in progress.
+---
+
+## KA2: Extended Robustness and Model Interpretation Analyses
+
+The final investigation was expanded beyond the initial grouped validation experiments to strengthen methodological credibility, performance uncertainty assessment, and the evaluation of potential synthetic-data dependence.
+
+### 1. Alternative Grouping Thresholds
+
+Three numerical similarity configurations were evaluated while maintaining the original training partition and fixed Random Forest parameters.
+
+| Grouping configuration | Age tolerance | Other numerical tolerances | Mean macro-F1 | Fold SD |
+|---|---:|---:|---:|---:|
+| Narrow | 0.5 years | 0.05 | 0.8005 | 0.0121 |
+| Original | 1 year | 0.10 | 0.7943 | 0.0125 |
+| Broad | 2 years | 0.20 | 0.7872 | 0.0198 |
+
+All three grouped validation configurations eliminated measured group overlap between their respective training and validation folds.
+
+These findings suggest relative robustness across the evaluated similarity thresholds, although the thresholds remain exploratory methodological choices.
+
+### 2. Repeated Grouped Cross-Validation
+
+Repeated five-fold grouped cross-validation was conducted using five split seeds: 42, 7, 21, 73, and 101.
+
+The analysis produced 25 fold-level performance estimates.
+
+- Overall mean macro-F1: 0.7969
+- Standard deviation across folds: approximately 0.0217
+- Range of seed-level mean macro-F1: 0.7876–0.8067
+- Measured group overlap: zero
+
+These results provide descriptive evidence of performance stability across alternative fold assignments. The folds are not statistically independent, and their variability should not be interpreted as a population-level confidence interval.
+
+### 3. Within-Class Synthetic-Data Sensitivity
+
+The integer-response proxy analysis was extended by comparing recall within the six outcome categories shared between the proxy subset and the remaining observations.
+
+Recall was lower within the proxy subset across all six shared categories.
+
+This finding suggests that differences in overall class composition alone cannot fully explain the observed performance disparity.
+
+However, within-class distribution differences, small category-specific sample sizes, and uncertain record-level provenance remain important alternative explanations.
+
+The proxy subset must not be interpreted as a verified collection of original survey observations.
+
+### 4. Predictor-Importance Analysis
+
+Permutation importance was evaluated on grouped validation folds using three permutations per predictor per fold.
+
+The five predictors with the highest mean importance were:
+
+| Predictor | Mean decrease in macro-F1 |
+|---|---:|
+| Gender | 0.2239 |
+| Vegetable consumption | 0.1617 |
+| Family history of overweight | 0.1480 |
+| Age | 0.1317 |
+| Alcohol consumption | 0.1074 |
+
+These findings describe model reliance within the available dataset. They do not establish causal relationships or independence from synthetic-data artifacts.
+
+### 5. Additional Reproducibility Files
+
+| File | Purpose |
+|---|---|
+| ka2_threshold_sensitivity.py | Alternative grouping threshold analysis |
+| threshold_sensitivity.csv | Grouping sensitivity results |
+| ka2_repeated_validation.py | Repeated grouped cross-validation |
+| repeated_grouped_validation.csv | Repeated validation results |
+| ka2_predictor_importance.py | Validation-based permutation importance |
+| predictor_importance.csv | Predictor-importance results |
+
+### 6. Extended Reproduction Instructions
+
+After obtaining the original UCI dataset and installing the required dependencies, execute the following scripts from the repository directory:
+
+```bash
+python ka2_validation.py
+python ka2_threshold_sensitivity.py
+python ka2_repeated_validation.py
+python ka2_predictor_importance.py
+```
+
+The associated CSV files provide the numerical evidence supporting the extended analyses.
+
+### 7. Scientific Interpretation and Future Research
+
+The extended investigation strengthens the evidence for internal robustness while demonstrating important limitations associated with uncertain synthetic-data provenance.
+
+To establish whether Random Forest learns meaningful lifestyle–obesity relationships independently of synthetic generation, future research should:
+
+- Obtain independently collected, verified non-synthetic observations.
+- Partition original observations before synthetic augmentation.
+- Restrict synthetic oversampling to training partitions.
+- Compare models trained with and without synthetic augmentation using the same independent test observations.
+- Examine predictor-importance stability across independently collected populations.
+
+The present study does not establish causal relationships, external clinical validity, or healthcare deployment readiness.
+
+Its contribution is a reproducible, leakage-aware and provenance-sensitive evaluation of lifestyle-based obesity classification.
+
+**Updated project status:** Extended robustness, uncertainty, and model interpretation analyses completed. Final manuscript and Research Showcase preparation in progress.
